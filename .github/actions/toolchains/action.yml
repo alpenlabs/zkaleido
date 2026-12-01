@@ -31,5 +31,5 @@ runs:
         export PATH=~/.risc0/bin:$PATH
         rzup install rust 1.91.1
         rzup install cpp 2024.1.5
-        rzup install r0vm 3.0.4
-        rzup install cargo-risczero 3.0.4
+        rzup install r0vm 3.1.0
+        rzup install cargo-risczero 3.1.0
