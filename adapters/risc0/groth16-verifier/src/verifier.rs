@@ -143,7 +143,7 @@ mod tests {
 
     fn get_proof_and_image_id() -> (ProofReceipt, [u8; 32]) {
         let receipt =
-            ProofReceiptWithMetadata::load("./proofs/fibonacci_Risc0_3.0.5.proof.bin").unwrap();
+            ProofReceiptWithMetadata::load("./proofs/fibonacci_Risc0_3.1.0.proof.bin").unwrap();
 
         (receipt.receipt().clone(), receipt.metadata().program_id().0)
     }
