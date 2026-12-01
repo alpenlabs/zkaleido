@@ -42,7 +42,8 @@ ignore = [
   # The fix is only in curve25519-dalek >= 5.1.0, which is semver-incompatible with
   # sp1-curves 6.10.0 (`^4.1.3`; 4.2.0 is yanked).
   # Upgrade blocked until upstream SP1 moves to curve25519-dalek >= 5.1.0.
-  # Risk: scalar multiplication arithmetic bug in the x86_64 AVX-512 backend on attacker-chosen
-  # Edwards/Ristretto points.
+  # Mitigated per the advisory by forcing `curve25519_dalek_backend="serial"` for x86_64 builds
+  # in `.cargo/config.toml` and `.github/workflows/prover.yml`, disabling the affected AVX-512
+  # backend under nightly Rust.
   "RUSTSEC-2026-0620",
 ]

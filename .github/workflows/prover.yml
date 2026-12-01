@@ -60,4 +60,4 @@ jobs:
           --github-token "${{ secrets.GITHUB_TOKEN }}" \
           --programs fibonacci,sha2-chain,schnorr-sig-verify,groth16-verify-sp1
         env:
-          RUSTFLAGS: "-C target-cpu=native -C link-arg=-fuse-ld=lld"
+          RUSTFLAGS: '-C target-cpu=native -C link-arg=-fuse-ld=lld --cfg curve25519_dalek_backend="serial"'
