@@ -10606,6 +10606,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "zkaleido-sp1-compressed-verifier"
+version = "0.1.0"
+dependencies = [
+ "sha2 0.11.0",
+ "sp1-lib",
+ "sp1-verifier",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "zkaleido-sp1-groth16-verifier"
 version = "0.1.0"
 dependencies = [

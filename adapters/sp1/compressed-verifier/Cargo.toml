@@ -1,0 +1,22 @@
+[package]
+edition = "2024"
+name = "zkaleido-sp1-compressed-verifier"
+version = "0.1.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[target.'cfg(target_os = "zkvm")'.dependencies]
+sha2.workspace = true
+sp1-lib = { version = "6.10.0", default-features = false, features = ["verify"] }
+
+[target.'cfg(not(target_os = "zkvm"))'.dependencies]
+sp1-verifier = { workspace = true, optional = true }
+
+[features]
+default = []
+# Verify compressed proofs natively outside the zkVM. Pulls in SP1's STARK verifier.
+host = ["dep:sp1-verifier"]
