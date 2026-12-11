@@ -103,8 +103,24 @@ pub trait ZkVmProgram {
         Ok(execution_result)
     }
 
-    /// Proves the computation using any zkVM host.
+    /// Proves the computation using any zkVM host, in the program's own [`Self::proof_type`].
     fn prove<'a, H>(input: &'a Self::Input, host: &H) -> ZkVmResult<ProofReceiptWithMetadata>
+    where
+        H: ZkVmHost,
+        H::Input<'a>: ZkVmInputBuilder<'a>,
+    {
+        Self::prove_with(input, host, Self::proof_type())
+    }
+
+    /// Proves the computation using any zkVM host, in the proof type the caller chooses.
+    ///
+    /// Use this when one program is proven in more than one proof type, for example when the
+    /// type follows a verifying key that can change at runtime.
+    fn prove_with<'a, H>(
+        input: &'a Self::Input,
+        host: &H,
+        proof_type: ProofType,
+    ) -> ZkVmResult<ProofReceiptWithMetadata>
     where
         H: ZkVmHost,
         H::Input<'a>: ZkVmInputBuilder<'a>,
@@ -113,7 +129,7 @@ pub trait ZkVmProgram {
         let zkvm_input = Self::prepare_input_with_profiling(input, host)?;
 
         // Use the host to prove.
-        let receipt_with_metadata = host.prove(zkvm_input, Self::proof_type())?;
+        let receipt_with_metadata = host.prove(zkvm_input, proof_type)?;
 
         // Process output to see if we are getting the expected type.
         let _ = Self::process_output::<H>(receipt_with_metadata.receipt().public_values())?;
@@ -187,11 +203,26 @@ pub trait ZkVmRemoteProgram: ZkVmProgram {
         H: ZkVmRemoteHost,
         H::Input<'a>: ZkVmInputBuilder<'a>,
     {
+        Self::start_proving_with(input, host, Self::proof_type())
+    }
+
+    /// Starts the proving process in the proof type the caller chooses.
+    ///
+    /// Same as [`Self::start_proving`], for a program that is proven in more than one proof type.
+    fn start_proving_with<'a, H>(
+        input: &'a Self::Input,
+        host: &H,
+        proof_type: ProofType,
+    ) -> impl Future<Output = ZkVmResult<H::ProofId>> + Send
+    where
+        H: ZkVmRemoteHost,
+        H::Input<'a>: ZkVmInputBuilder<'a>,
+    {
         async move {
             // Prepare the input using the host's input builder.
             let zkvm_input = Self::prepare_input::<H::Input<'a>>(input)?;
 
-            host.start_proving(zkvm_input, Self::proof_type()).await
+            host.start_proving(zkvm_input, proof_type).await
         }
     }
 }
