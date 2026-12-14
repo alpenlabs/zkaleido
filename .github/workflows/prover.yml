@@ -58,6 +58,6 @@ jobs:
         run: |
           ZKVM_MOCK=1 cargo run --release -- \
           --github-token "${{ secrets.GITHUB_TOKEN }}" \
-          --programs fibonacci,sha2-chain,schnorr-sig-verify,groth16-verify-sp1
+          --programs fibonacci,sha2-chain,schnorr-sig-verify,groth16-verify-sp1,compressed-verify-sp1
         env:
           RUSTFLAGS: "-C target-cpu=native -C link-arg=-fuse-ld=lld"

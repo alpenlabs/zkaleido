@@ -2085,6 +2085,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "compressed-verify-sp1"
+version = "0.1.0"
+dependencies = [
+ "zkaleido",
+ "zkaleido-sp1-compressed-verifier",
+]
+
+[[package]]
 name = "console"
 version = "0.15.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10579,6 +10587,7 @@ version = "0.1.0"
 dependencies = [
  "bincode",
  "clap",
+ "compressed-verify-sp1",
  "fibonacci",
  "fibonacci-composition",
  "groth16-verify-sp1",
