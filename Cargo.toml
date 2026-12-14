@@ -11,6 +11,7 @@ members = [
   "adapters/sp1/host",
   "adapters/sp1/guest",
   "adapters/sp1/groth16-verifier",
+  "adapters/sp1/compressed-verifier",
 
   "zkaleido",
   "logging",
@@ -20,6 +21,7 @@ members = [
   "runner",
 
   # examples
+  "examples/compressed-verify-sp1",
   "examples/fibonacci-composition",
   "examples/fibonacci",
   "examples/groth16-verify-sp1",
@@ -46,6 +48,7 @@ zkaleido-logging = { path = "logging" }
 zkaleido-perf-report = { path = "perf-report" }
 zkaleido-native-adapter = { path = "adapters/native" }
 zkaleido-sp1-groth16-verifier = { path = "adapters/sp1/groth16-verifier" }
+zkaleido-sp1-compressed-verifier = { path = "adapters/sp1/compressed-verifier" }
 zkaleido-risc0-groth16-verifier = { path = "adapters/risc0/groth16-verifier" }
 
 fibonacci = { path = "examples/fibonacci" }
@@ -53,6 +56,7 @@ fibonacci-composition = { path = "examples/fibonacci-composition" }
 sha2-chain = { path = "examples/sha2-chain" }
 schnorr-sig-verify = { path = "examples/schnorr-sig-verify" }
 groth16-verify-sp1 = { path = "examples/groth16-verify-sp1" }
+compressed-verify-sp1 = { path = "examples/compressed-verify-sp1" }
 
 ssz = { git = "https://github.com/alpenlabs/ssz-gen", tag = "v0.19.0" }
 

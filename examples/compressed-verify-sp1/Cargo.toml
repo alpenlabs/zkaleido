@@ -1,0 +1,8 @@
+[package]
+name = "compressed-verify-sp1"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+zkaleido = { path = "../../zkaleido" }
+zkaleido-sp1-compressed-verifier = { path = "../../adapters/sp1/compressed-verifier" }
