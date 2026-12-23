@@ -1,0 +1,10 @@
+[package]
+edition = "2024"
+name = "guest-stateless"
+version = "0.1.0"
+
+[workspace]
+
+[dependencies]
+sp1-verifier = "6.10.0"
+sp1-zkvm = "6.10.0"

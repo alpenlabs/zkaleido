@@ -1,0 +1,18 @@
+[package]
+edition = "2024"
+name = "guest-stateless-precompile"
+version = "0.1.0"
+
+[workspace]
+
+[[bin]]
+name = "guest-stateless-precompile"
+path = "../guest-stateless/src/main.rs"
+
+[dependencies]
+sp1-verifier = "6.10.0"
+sp1-zkvm = "6.10.0"
+
+# Unpacked and patched with `poseidon2-precompile.patch` by `run.sh`.
+[patch.crates-io]
+p3-poseidon2 = { path = "../target/p3-poseidon2-0.4.3-succinct" }

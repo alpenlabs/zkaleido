@@ -1,0 +1,10 @@
+[package]
+edition = "2024"
+name = "guest-sp1-provided"
+version = "0.1.0"
+
+[workspace]
+
+[dependencies]
+sp1-zkvm = "6.10.0"
+zkaleido-sp1-compressed-verifier = { path = "../../../adapters/sp1/compressed-verifier" }

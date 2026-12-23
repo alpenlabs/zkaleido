@@ -1,0 +1,27 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -175,6 +175,24 @@
+     Diffusion: DiffusionPermutation<AF, WIDTH>,
+ {
+     fn permute_mut(&self, state: &mut [AF; WIDTH]) {
++        // BENCHMARK ONLY, not for production: assumes every width-16, 4-byte field is KoalaBear in
++        // Montgomery form (R = 2^32), and uses SP1's Poseidon2 precompile for it.
++        #[cfg(target_os = "zkvm")]
++        if WIDTH == 16 && core::mem::size_of::<AF>() == 4 {
++            const P: u64 = 0x7f00_0001;
++            const R_INV: u64 = 1057030144;
++            #[repr(C, align(8))]
++            struct Words([u32; 16]);
++            extern "C" {
++                fn syscall_poseidon2(state: *mut Words);
++            }
++            let raw = unsafe { &mut *(state.as_mut_ptr() as *mut [u32; 16]) };
++            let mut words = Words(raw.map(|x| (x as u64 * R_INV % P) as u32));
++            unsafe { syscall_poseidon2(&mut words) };
++            *raw = words.0.map(|x| (((x as u64) << 32) % P) as u32);
++            return;
++        }
++
+         // The initial linear layer.
+         self.external_linear_layer.permute_mut(state);
+ 
