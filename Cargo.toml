@@ -13,6 +13,7 @@ members = [
   "adapters/sp1/groth16-verifier",
 
   "zkaleido",
+  "sha256",
   "logging",
   "perf-report",
 
@@ -33,6 +34,10 @@ rust.rust_2018_idioms = { level = "deny", priority = -1 }
 rust.unreachable_pub = "warn"
 rust.unused_crate_dependencies = "deny"
 rust.unused_must_use = "deny"
+# SP1's Rust toolchain sets this vendor. Other toolchains don't know it.
+rust.unexpected_cfgs = { level = "warn", check-cfg = [
+  'cfg(target_vendor, values("succinct"))',
+] }
 # rust.missing_docs = "warn" # TODO: we need to enable this in the near future
 clippy.allow_attributes = "warn"
 clippy.allow_attributes_without_reason = "warn"
@@ -44,6 +49,7 @@ rustdoc.all = "warn"
 zkaleido = { path = "zkaleido" }
 zkaleido-logging = { path = "logging" }
 zkaleido-perf-report = { path = "perf-report" }
+zkaleido-sha256 = { path = "sha256" }
 zkaleido-native-adapter = { path = "adapters/native" }
 zkaleido-sp1-groth16-verifier = { path = "adapters/sp1/groth16-verifier" }
 zkaleido-risc0-groth16-verifier = { path = "adapters/risc0/groth16-verifier" }

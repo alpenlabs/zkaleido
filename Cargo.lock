@@ -10597,6 +10597,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "zkaleido-sha256"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "proptest",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "zkaleido-sp1-artifacts"
 version = "0.1.0"
 dependencies = [

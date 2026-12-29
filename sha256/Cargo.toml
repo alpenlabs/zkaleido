@@ -1,0 +1,16 @@
+[package]
+edition = "2024"
+name = "zkaleido-sha256"
+version = "0.1.0"
+
+[lints]
+workspace = true
+
+[target.'cfg(not(all(target_os = "zkvm", target_vendor = "succinct")))'.dependencies]
+# Not the workspace version, since RISC Zero only patches 0.10 to use its accelerator.
+sha2 = "0.10"
+
+[dev-dependencies]
+hex.workspace = true
+proptest.workspace = true
+sha2 = { version = "0.10", features = ["compress"] }
