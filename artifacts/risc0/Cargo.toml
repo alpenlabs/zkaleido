@@ -13,6 +13,7 @@ tera = "1.17.0"
 methods = [
   "fibonacci",
   "sha2-chain",
+  "sha256-check",
   "schnorr-sig-verify",
   "fibonacci-composition",
   "groth16-verify-sp1",

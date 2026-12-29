@@ -54,6 +54,7 @@ PROGRAMS=<PROGRAM_NAME> just report
 Here is the list of currently supported programs:
 - `fibonacci`
 - `sha2-chain`
+- `sha256-check`
 - `schnorr-sig-verify`
 
 ## Generating Report for a Specific ZKVM

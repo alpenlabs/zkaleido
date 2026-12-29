@@ -7695,6 +7695,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "sha256-check"
+version = "0.1.0"
+dependencies = [
+ "sha2 0.11.0",
+ "zkaleido",
+ "zkaleido-native-adapter",
+ "zkaleido-sha256",
+]
+
+[[package]]
 name = "sha3"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10585,6 +10595,7 @@ dependencies = [
  "schnorr-sig-verify",
  "serde",
  "sha2-chain",
+ "sha256-check",
  "sp1-sdk",
  "time",
  "tokio",

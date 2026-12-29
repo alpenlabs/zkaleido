@@ -1,0 +1,10 @@
+[package]
+name = "sha256-check"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sha2.workspace = true
+zkaleido = { path = "../../zkaleido" }
+zkaleido-native-adapter = { path = "../../adapters/native" }
+zkaleido-sha256.workspace = true

@@ -11,6 +11,7 @@ zkaleido-perf-report.workspace = true
 fibonacci.workspace = true
 fibonacci-composition.workspace = true
 sha2-chain.workspace = true
+sha256-check.workspace = true
 schnorr-sig-verify.workspace = true
 groth16-verify-sp1.workspace = true
 

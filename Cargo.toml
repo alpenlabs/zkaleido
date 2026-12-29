@@ -25,6 +25,7 @@ members = [
   "examples/fibonacci",
   "examples/groth16-verify-sp1",
   "examples/sha2-chain",
+  "examples/sha256-check",
   "examples/schnorr-sig-verify",
 ]
 
@@ -57,6 +58,7 @@ zkaleido-risc0-groth16-verifier = { path = "adapters/risc0/groth16-verifier" }
 fibonacci = { path = "examples/fibonacci" }
 fibonacci-composition = { path = "examples/fibonacci-composition" }
 sha2-chain = { path = "examples/sha2-chain" }
+sha256-check = { path = "examples/sha256-check" }
 schnorr-sig-verify = { path = "examples/schnorr-sig-verify" }
 groth16-verify-sp1 = { path = "examples/groth16-verify-sp1" }
 

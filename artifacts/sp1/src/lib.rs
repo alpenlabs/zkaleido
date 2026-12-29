@@ -4,5 +4,6 @@ use sp1_sdk::{Elf, include_elf};
 pub const FIBONACCI_ELF: Elf = include_elf!("guest-sp1-fibonacci");
 pub const FIBONACCI_COMPOSITION_ELF: Elf = include_elf!("guest-sp1-fibonacci-composition");
 pub const SHA2_CHAIN_ELF: Elf = include_elf!("guest-sp1-sha2-chain");
+pub const SHA256_CHECK_ELF: Elf = include_elf!("guest-sp1-sha256-check");
 pub const SCHNORR_SIG_VERIFY_ELF: Elf = include_elf!("guest-sp1-schnorr-sig-verify");
 pub const GROTH16_VERIFY_SP1_ELF: Elf = include_elf!("guest-sp1-groth16-verify-sp1");
