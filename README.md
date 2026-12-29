@@ -20,6 +20,9 @@ Currently, the repository supports the following ZKVMs:
 - **`adapters/`**  
   Contains ZKVM-specific adapters. Each adapter implements core interfaces to interact with the underlying ZKVM.
 
+- **`sha256/`**  
+  Contains a SHA-256 crate that calls the precompile directly in SP1 guests.
+
 - **`examples/`**  
   Contains guest logic for different programs. These programs demonstrate how to use the adapters for various ZKVMs.
 
@@ -51,6 +54,7 @@ PROGRAMS=<PROGRAM_NAME> just report
 Here is the list of currently supported programs:
 - `fibonacci`
 - `sha2-chain`
+- `sha256-check`
 - `schnorr-sig-verify`
 
 ## Generating Report for a Specific ZKVM

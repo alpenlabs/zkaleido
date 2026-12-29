@@ -8,6 +8,7 @@ mod fibonacci_composition;
 mod groth16_verify_sp1;
 mod schnorr;
 mod sha2;
+mod sha256_check;
 
 #[derive(Debug, Clone, ValueEnum)]
 #[non_exhaustive]
@@ -15,6 +16,7 @@ pub enum GuestProgram {
     Fibonacci,
     FibonacciComposition,
     Sha2Chain,
+    Sha256Check,
     SchnorrSigVerify,
     Groth16VerifySP1,
 }
@@ -27,6 +29,7 @@ impl FromStr for GuestProgram {
             "fibonacci" => Ok(GuestProgram::Fibonacci),
             "fibonacci-composition" => Ok(GuestProgram::FibonacciComposition),
             "sha2-chain" => Ok(GuestProgram::Sha2Chain),
+            "sha256-check" => Ok(GuestProgram::Sha256Check),
             "schnorr-sig-verify" => Ok(GuestProgram::SchnorrSigVerify),
             "groth16-verify-sp1" => Ok(GuestProgram::Groth16VerifySP1),
             // Add more matches
@@ -48,6 +51,7 @@ pub async fn run_sp1_programs(programs: &[GuestProgram]) -> Vec<(String, Executi
                 fibonacci_composition::sp1_fib_composition_report().await
             }
             GuestProgram::Sha2Chain => sha2::sp1_sha_report().await,
+            GuestProgram::Sha256Check => sha256_check::sp1_sha256_check_report().await,
             GuestProgram::SchnorrSigVerify => schnorr::sp1_schnorr_sig_verify_report().await,
             GuestProgram::Groth16VerifySP1 => groth16_verify_sp1::sp1_groth16_verify().await,
         };
@@ -69,6 +73,7 @@ pub async fn run_risc0_programs(programs: &[GuestProgram]) -> Vec<(String, Execu
                 fibonacci_composition::risc0_fib_composition_report().await
             }
             GuestProgram::Sha2Chain => sha2::risc0_sha_report().await,
+            GuestProgram::Sha256Check => sha256_check::risc0_sha256_check_report().await,
             GuestProgram::SchnorrSigVerify => schnorr::risc0_schnorr_sig_verify_report().await,
             GuestProgram::Groth16VerifySP1 => groth16_verify_sp1::risc0_groth16_verify().await,
         };
