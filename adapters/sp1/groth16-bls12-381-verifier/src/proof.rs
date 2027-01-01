@@ -23,7 +23,9 @@ use crate::{
 
 /// A Groth16 proof with the SP1 prefix fields that were present in its encoding.
 ///
-/// Parsing does not interpret the fields.
+/// Parsing does not interpret the fields; see
+/// [`SP1Groth16Bls12381Verifier::verify_parsed`](crate::SP1Groth16Bls12381Verifier::verify_parsed)
+/// for how present and missing ones are treated.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Sp1Groth16Bls12381Proof {
     /// First bytes of `sha256(groth16_vk)`.

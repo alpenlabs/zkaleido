@@ -2,8 +2,10 @@
 //!
 //! gnark and `bls12_381` share the same point encoding, with the flags in the top three bits.
 
+use bls12_381::Scalar;
+
 use crate::{
-    error::{BufferLengthError, SerializationError},
+    error::{BufferLengthError, InvalidScalarError, SerializationError},
     types::{
         constant::{
             G1_COMPRESSED_SIZE, G1_UNCOMPRESSED_SIZE, G2_COMPRESSED_SIZE, G2_UNCOMPRESSED_SIZE,
@@ -107,4 +109,10 @@ pub(crate) fn to_array<const N: usize>(
         expected: N,
         actual: bytes.len(),
     })
+}
+
+/// Parses a canonical big-endian scalar. `bls12_381` itself uses little-endian.
+pub(crate) fn scalar_from_be_bytes(mut bytes: [u8; 32]) -> Result<Scalar, SerializationError> {
+    bytes.reverse();
+    Option::from(Scalar::from_bytes(&bytes)).ok_or(InvalidScalarError.into())
 }

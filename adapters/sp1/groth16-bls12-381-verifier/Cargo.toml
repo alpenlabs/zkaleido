@@ -7,10 +7,13 @@ version = "0.1.0"
 workspace = true
 
 [dependencies]
+blake3 = { version = "1.8.5", default-features = false }
 # The fork `sp1-verifier` uses: plain `bls12_381` natively, SP1 precompiles in a guest.
 bls12_381 = { version = "=0.8.0-sp1-6.10.0", package = "sp1_bls12_381", default-features = false, features = [
   "groups",
   "pairings",
   "alloc",
 ] }
+sha2.workspace = true
 thiserror.workspace = true
+zkaleido.workspace = true
