@@ -153,6 +153,14 @@ fn check_num_k<const N: usize>(num_k: usize) -> Result<(), PublicInputCountError
     }
 }
 
+#[cfg(any(feature = "serde", feature = "borsh"))]
+pub(crate) fn k_from_slice(k: &[SAffineG1]) -> Result<[SAffineG1; NUM_K], PublicInputCountError> {
+    check_num_k::<NUM_K>(k.len())?;
+    let mut points = [SAffineG1(G1Affine::identity()); NUM_K];
+    points.copy_from_slice(k);
+    Ok(points)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

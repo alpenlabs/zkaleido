@@ -18,9 +18,18 @@
 //! Native targets and SP1 guests. The curve library calls SP1's precompiles on every zkVM
 //! target, so the crate does not link in a RISC Zero guest.
 
+#[cfg(all(test, not(feature = "serde")))]
+use bincode as _;
+#[cfg(all(test, not(feature = "serde")))]
+use serde_json as _;
+
+#[cfg(feature = "borsh")]
+mod borsh;
 mod error;
 mod hashes;
 mod proof;
+#[cfg(feature = "serde")]
+mod serde;
 mod types;
 mod verification;
 mod verifier;

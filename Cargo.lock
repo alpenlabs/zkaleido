@@ -10633,7 +10633,12 @@ dependencies = [
 name = "zkaleido-sp1-groth16-bls12-381-verifier"
 version = "0.1.0"
 dependencies = [
+ "bincode",
  "blake3",
+ "borsh",
+ "hex",
+ "serde",
+ "serde_json",
  "sha2 0.11.0",
  "sp1_bls12_381",
  "thiserror 2.0.21",
