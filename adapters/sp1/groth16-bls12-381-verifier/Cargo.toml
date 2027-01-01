@@ -1,0 +1,31 @@
+[package]
+edition = "2024"
+name = "zkaleido-sp1-groth16-bls12-381-verifier"
+version = "0.1.0"
+
+[lints]
+workspace = true
+
+[features]
+default = ["serde", "borsh"]
+serde = ["dep:hex", "dep:serde"]
+borsh = ["dep:borsh"]
+
+[dependencies]
+blake3 = { version = "1.8.5", default-features = false }
+# The fork `sp1-verifier` uses: plain `bls12_381` natively, SP1 precompiles in a guest.
+bls12_381 = { version = "=0.8.0-sp1-6.10.0", package = "sp1_bls12_381", default-features = false, features = [
+  "groups",
+  "pairings",
+  "alloc",
+] }
+borsh = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+sha2.workspace = true
+thiserror.workspace = true
+zkaleido.workspace = true
+
+[dev-dependencies]
+bincode.workspace = true
+serde_json = "1.0.150"
